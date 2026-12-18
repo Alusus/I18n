@@ -17,34 +17,34 @@
 
 اشمل "I18n"؛
 
-عرف تـرجمة: لقب I18n؛
+ترجمة ar تـرجمة: I18n؛
 @دمج وحدة تـرجمة {
-    عرف نص_دخل: لقب inStrs؛
-    عرف نص_خرج: لقب outStrs؛
-    عرف هيئ_النصوص: لقب initializeStrings؛
-    عرف أضف_نصوصا: لقب addStrings؛
-    عرف امح_النصوص: لقب clearStrings؛
-    عرف نص: لقب string؛
-    عرف هل_اللغة_يمينية: لقب isRightToLeft؛
+    ترجمة ar نص_دخل: inStrs؛
+    ترجمة ar نص_خرج: outStrs؛
+    ترجمة ar هيئ_النصوص: initializeStrings؛
+    ترجمة ar أضف_نصوصا: addStrings؛
+    ترجمة ar امح_النصوص: clearStrings؛
+    ترجمة ar نص: string؛
+    ترجمة ar هل_اللغة_يمينية: isRightToLeft؛
 
-    عرف قـاموس: لقب Dictionary؛
+    ترجمة ar قـاموس: Dictionary؛
     @دمج صنف قـاموس {
-        عرف البيانات: لقب data؛
-        عرف هيئ: لقب initialize؛
-        عرف أضف: لقب add؛
-        عرف فرغ: لقب clear؛
-        عرف هات: لقب get؛
+        ترجمة ar البيانات: data؛
+        ترجمة ar هيئ: initialize؛
+        ترجمة ar أضف: add؛
+        ترجمة ar فرغ: clear؛
+        ترجمة ar هات: get؛
     }
 
-    عرف مـوارد_نصية: لقب TextAssets؛
+    ترجمة ar مـوارد_نصية: TextAssets؛
     @دمج صنف مـوارد_نصية {
-        عرف النماذج: لقب instances؛
-        عرف الحالي: لقب current؛
-        عرف اللغة_الحالية: لقب currentLanguage؛
-        عرف هيئ: لقب initialize؛
-        عرف هات_اللغات_المتوفرة: لقب getAvailableLanguages؛
-        عرف حدد_اللغة_الحالية: لقب setCurrentLanguage؛
+        ترجمة ar النماذج: instances؛
+        ترجمة ar الحالي: current؛
+        ترجمة ar اللغة_الحالية: currentLanguage؛
+        ترجمة ar هيئ: initialize؛
+        ترجمة ar هات_اللغات_المتوفرة: getAvailableLanguages؛
+        ترجمة ar حدد_اللغة_الحالية: setCurrentLanguage؛
     }
 
-    عرف نـموذج_موارد_نصية: لقب TextAssetsInstance؛
+    ترجمة ar نـموذج_موارد_نصية: TextAssetsInstance؛
 }

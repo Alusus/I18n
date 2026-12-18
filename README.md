@@ -10,7 +10,7 @@ files.
 
 ```
 import "Apm";
-Apm.importFile("Alusus/I18n@0.4");
+Apm.importPackage("Alusus/I18n@1.0");
 ```
 
 * Instantiate a `Dictionary` object and initialize it from a PO file:
@@ -108,7 +108,7 @@ To initialize and use this class:
 def textAssets: I18n.TextAssets["./text_assets", "en"];
 textAssets.initialize();
 textAssets.setCurrentLanguage(currentLang);
-def strings: String = textAssets.current.strings;
+var strings: String = textAssets.current.strings;
 I18n.initializeStrings(strings);
 Console.print("%s\n", I18n.string("string example"));
 ```
@@ -138,7 +138,7 @@ user can provide an initializer that loads the data at run time instead of havin
 the executable. This function has the following definition:
 
 ```
-func varInitializer(varName: String, path: String, dir: String, filename: String): SrdRef[Core.Ast.Node];
+func varInitializer(varName: String, path: String, dir: String, filename: String): SRef[Core.Ast.Node];
 ```
 
 All this function needs to do is return an AST that initializes the variable with the given

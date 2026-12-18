@@ -30,8 +30,8 @@
     ] {
         def Instance: alias TextAssetsInstance[path, defaultLangCode, DataType];
 
-        def instances: Map[String, SrdRef[Instance]];
-        def current: SrdRef[Instance];
+        var instances: Map[String, SRef[Instance]];
+        var current: SRef[Instance];
         def currentLanguage: String;
 
         handler this~init() {}
@@ -39,25 +39,25 @@
         handler this.initialize() {
             // Populate the map for all available locales.
             preprocess {
-                def dirs: ptr[Fs.FileNames] = Fs.readDir(path);
+                var dirs: ptr[Fs.FileNames] = Fs.readDir(path);
                 def i: Int;
                 for i = 0, i < dirs~cnt.count, ++i {
                     if dirs~cnt.names(i)(0) == '.' continue; // Skip . and .. and hidden files.
 
-                    def initializations: SrdRef[Ast.List] = newSrdObj[Ast.List];
+                    var initializations: SRef[Ast.List] = newSObj[Ast.List];
                     def initializationsContainer: DynContainerOf[initializations.obj, Ast.Node];
-                    def filenames: ptr[Fs.FileNames] = Fs.readDir(String(path) + "/" + dirs~cnt.names(i)~ptr);
+                    var filenames: ptr[Fs.FileNames] = Fs.readDir(String(path) + "/" + dirs~cnt.names(i)~ptr);
                     def j: Int;
                     for j = 0, j < filenames~cnt.count, ++j {
-                        def filename: String = String(1, filenames~cnt.names(j)~ptr);
+                        var filename: String = String(1, filenames~cnt.names(j)~ptr);
                         if filename(0) == '.' continue; // Skip . and .. and hidden files.
-                        def dir: String = String(1, dirs~cnt.names(i)~ptr);
-                        def varName: String = filename.split(".")(0);
+                        var dir: String = String(1, dirs~cnt.names(i)~ptr);
+                        var varName: String = filename.split(".")(0);
                         initializationsContainer.addElement(varInitializer(varName, String(1, path), dir, filename));
                     }
 
                     Spp.astMgr.insertAst(
-                        (ast this.instances.set(String(lang), SrdRef[Instance].construct().{
+                        (ast this.instances.set(String(lang), SRef[Instance].construct().{
                             initializations
                         })),
                         AstTemplateMap()
@@ -71,7 +71,7 @@
         }
 
         handler this.getAvailableLanguages(): Array[String] {
-            def langs: Array[String] = this.instances.keys;
+            var langs: Array[String] = this.instances.keys;
             // Bring the default language to the front.
             def i: Int;
             for i = 0, i < langs.getLength(), ++i {
@@ -96,11 +96,11 @@
 
         // Define member variables.
         preprocess {
-            def filenames: ptr[Fs.FileNames] = Fs.readDir(String(path) + "/" + defaultLangCode);
+            var filenames: ptr[Fs.FileNames] = Fs.readDir(String(path) + "/" + defaultLangCode);
             def i: Int;
             for i = 0, i < filenames~cnt.count, ++i {
                 if filenames~cnt.names(i)(0) == '.' continue; // Skip . and .. and hidden files.
-                def name: String = String(filenames~cnt.names(i)~ptr).split(".")(0);
+                var name: String = String(filenames~cnt.names(i)~ptr).split(".")(0);
                 Spp.astMgr.insertAst(
                     (ast def name: DataType),
                     AstTemplateMap().set(String("name"), Ast.StringLiteral(name))
@@ -111,8 +111,8 @@
 
     func generateTextAssetsEmbeddedVarInitialization(
         varName: String, path: String, dir: String, filename: String
-    ): SrdRef[Ast.Node] {
-        def content: String = Fs.readFile(path + "/" + dir + "/" + filename);
+    ): SRef[Ast.Node] {
+        var content: String = Fs.readFile(path + "/" + dir + "/" + filename);
         return Spp.astMgr.buildAst(
             (ast varName = String(1, varData)),
             AstTemplateMap()

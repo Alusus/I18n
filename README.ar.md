@@ -11,14 +11,14 @@
 
 ```
 اشمل "مـحا"؛
-مـحا.اشمل_حزمة("Alusus/I18n@0.4"، "تـرجمة.أسس")؛
+مـحا.اشمل_حزمة("Alusus/I18n@1.0"، "تـرجمة.أسس")؛
 ```
 
 <div dir=ltr>
 
 ```
 import "Apm";
-Apm.importFile("Alusus/I18n@0.4");
+Apm.importPackage("Alusus/I18n@1.0");
 ```
 
 </div>
@@ -166,7 +166,7 @@ assets/
 
 </div>
 
-فبعد تهيئة الصنف سيكون لديك صنف يحتوي على `تـطبيق` (`Map`) فيه مفتاحين: ar و en، ولكل مفتاح نموذج من
+فبعد تهيئة الصنف سيكون لديك صنف يحتوي على `مـعجم` (`Map`) فيه مفتاحين: ar و en، ولكل مفتاح نموذج من
 الصنف. والصنف في هذه الحالة سيحتوي على ثلاثة متغيرات من صنف `نـص` (`String`) وهي: file1 و file2
 و strings.
 
@@ -176,7 +176,7 @@ assets/
 عرف موارد_نصية: تـرجمة.مـوارد_نصية["./الموارد_النصية"، "ar"]؛
 موارد_نصية.هيئ()؛
 موارد_نصية.حدد_اللغة_الحالية(اللغة_الحالية)؛
-عرف النصوص: نـص = موارد_نصية.الحالي.النصوص؛
+متغير النصوص: نـص = موارد_نصية.الحالي.النصوص؛
 تـرجمة.هيئ_النصوص(النصوص)؛
 طـرفية.اطبع("%s\ج"، تـرجمة.نص("مثال نصي"))؛
 ```
@@ -187,7 +187,7 @@ assets/
 def textAssets: I18n.TextAssets["./text_assets", "en"];
 textAssets.initialize();
 textAssets.setCurrentLanguage(currentLang);
-def strings: String = textAssets.current.strings;
+var strings: String = textAssets.current.strings;
 I18n.initializeStrings(strings);
 Console.print("%s\n", I18n.string("string example"));
 ```
@@ -230,7 +230,7 @@ func getAvailableLanguages(): Array[String];
 <div dir=ltr>
 
 ```
-func varInitializer(varName: String, path: String, dir: String, filename: String): SrdRef[Core.Ast.Node];
+func varInitializer(varName: String, path: String, dir: String, filename: String): SRef[Core.Ast.Node];
 ```
 
 </div>
